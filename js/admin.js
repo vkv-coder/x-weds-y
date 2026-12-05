@@ -581,7 +581,8 @@ async function loadTravelRoutes() {
   const { data, error } = await db.from('wy_travel_routes').select('*').order('sort_order');
   const listEl = document.getElementById('travel-routes-list');
   adminTravelRoutes = data || [];
-  if (error || !data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No routes added yet.</p></div>`; return; }
+  if (error) { listEl.innerHTML = `<div class="error-msg">Could not load. ${error.message}</div>`; return; }
+  if (!data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No routes added yet.</p></div>`; return; }
   listEl.innerHTML = data.map(r => `
     <div class="itinerary-item">
       <div class="section-header">
@@ -762,7 +763,8 @@ async function loadMealsAdmin() {
   const { data, error } = await db.from('wy_meals').select('*').order('meal_date').order('meal_time');
   const listEl = document.getElementById('meals-admin-list');
   adminMealsCache = data || [];
-  if (error || !data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No meals added yet.</p></div>`; return; }
+  if (error) { listEl.innerHTML = `<div class="error-msg">Could not load. ${error.message}</div>`; return; }
+  if (!data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No meals added yet.</p></div>`; return; }
   listEl.innerHTML = data.map(m => `
     <div class="itinerary-item">
       <div class="section-header">
@@ -830,7 +832,8 @@ async function loadItineraryAdmin() {
   const { data, error } = await db.from('wy_itinerary').select('*').order('event_date').order('start_time');
   const listEl = document.getElementById('itinerary-admin-list');
   adminItineraryCache = data || [];
-  if (error || !data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No events yet.</p></div>`; return; }
+  if (error) { listEl.innerHTML = `<div class="error-msg">Could not load. ${error.message}</div>`; return; }
+  if (!data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No events yet.</p></div>`; return; }
   listEl.innerHTML = data.map(ev => `
     <div class="itinerary-item">
       <div class="section-header">
@@ -958,7 +961,8 @@ async function saveContacts() {
 async function loadAnnouncementsAdmin() {
   const { data, error } = await db.from('wy_announcements').select('*').order('created_at', { ascending: false });
   const listEl = document.getElementById('announcements-admin-list');
-  if (error || !data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No announcements yet.</p></div>`; return; }
+  if (error) { listEl.innerHTML = `<div class="error-msg">Could not load. ${error.message}</div>`; return; }
+  if (!data || data.length === 0) { listEl.innerHTML = `<div class="empty-state"><p>No announcements yet.</p></div>`; return; }
   listEl.innerHTML = data.map(a => `
     <div class="announcement-item">
       <div class="an-title">${escapeHtml(a.title)}</div>
