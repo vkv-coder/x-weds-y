@@ -547,7 +547,8 @@ function selectTravelDate(d) {
 }
 
 async function loadTravelNote() {
-  const { data } = await db.from('wy_travel_note').select('*').eq('id', 1).maybeSingle();
+  const { data, error } = await db.from('wy_travel_note').select('*').eq('id', 1).maybeSingle();
+  if (error) { document.getElementById('note-error').textContent = 'Could not load the existing note - avoid saving until this loads, or you may overwrite it with blanks.'; return; }
   if (!data) return;
   document.getElementById('note-airport').value = data.airport_name || '';
   document.getElementById('note-road-time').value = data.road_time || '';
@@ -936,7 +937,8 @@ async function renderAnnouncementsTab(container) {
 }
 
 async function loadContacts() {
-  const { data } = await db.from('wy_contact_info').select('*').eq('id', 1).maybeSingle();
+  const { data, error } = await db.from('wy_contact_info').select('*').eq('id', 1).maybeSingle();
+  if (error) { document.getElementById('contacts-error').textContent = 'Could not load existing contacts - avoid saving until this loads, or you may overwrite them with blanks.'; return; }
   if (!data) return;
   document.getElementById('c1-label').value = data.contact1_label || '';
   document.getElementById('c1-phone').value = data.contact1_phone || '';
